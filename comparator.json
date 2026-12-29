@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+    "CausalMaskSeparateQueriesBeatSharedOnes.limits_are_suprema",
+    "CausalMaskSeparateQueriesBeatSharedOnes.unmasked_limit",
+    "CausalMaskSeparateQueriesBeatSharedOnes.shared_doubling",
+    "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+    "CausalMaskSeparateQueriesBeatSharedOnes.separate_order",
+    "CausalMaskSeparateQueriesBeatSharedOnes.chain_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

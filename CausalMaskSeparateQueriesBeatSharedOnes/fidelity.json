@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "4ac4464e6243f07b57e9ad31fa9034cad1d02517246e8736004769e86c92c5d9",
+  "scope": {
+    "axiom_reports": 275,
+    "specification_definitions": 27,
+    "compared_theorems": 7,
+    "supporting": 268,
+    "note": "Verify.lean queries 275 theorem names, comprising 7 compared statements and 268 supporting theorems, including 55 in Sanity. The comparator separately checks 27 definition entries in Defs, of which 21 are authored definitions and 6 are generated proof auxiliaries. The axiom reports do not include separate queries for the definitions or generated helpers."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "How many lookups can all succeed with a given small probability? If queries equal keys, we prove the mask at most doubles the unmasked limit, and 2 is sharp as the inverse temperature beta grows. With separate queries the count grows like beta^(d/2) in fixed dimension d, not beta^((d-1)/2), so the gain is of exact order sqrt(beta).",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "lean_statement_sha256": "36c7e9ed25f4bf86d91f7da68a64111c342692caa41a6314e0cc291baeb0a388",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.causal_lookup_main_nonvacuous",
+      "justification": "The summary specifies growth of the small-threshold limits. For each d ≥ 2 and β > 0 the theorem gives the unit-vector formula for C, all three maxima on 0 < τ < 1, convergence of the three scaled counts from the right and C < R_sh ≤ 2C. At fixed d it proves R_sh/C → 2, both two-sided power bounds, the two-sided square-root gain and its divergence. Reliability is required separately at every position."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For all d >= 2 and beta > 0, both limsups are finite limits, and R_sep(d,beta) = sup of n * min_i t_i over all causal heads (all n >= 1), R_sh(d,beta) = the same supremum over all shared heads.",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.limits_are_suprema",
+      "lean_statement_sha256": "96365520dd1adae7565a5b760fc52b90eca8421758693ec73eaaf001ee570aff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.limits_are_suprema_nonvacuous",
+      "justification": "Both products tend from the right to the specified real limsups. The two IsLUB clauses range over all n ≥ 1 and all unit lists, with a single list in the shared case. The infimum over Fin n is the attained minimum. The sets of products impose no threshold. The maxima at each admissible threshold are also proved."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "For all d >= 2, beta > 0 and 0 < tau < 1, tau N_un(tau) <= C_d(beta), and tau N_un(tau) -> C_d(beta) as tau -> 0+.",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.unmasked_limit",
+      "lean_statement_sha256": "c8542eae5182da5cac59de02b8574a88f33c5ef88d422da10c3de3dee89ec47b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmasked_limit_nonvacuous",
+      "justification": "The full sum includes every key and unmaskedLengths supplies the same unit list for queries and keys. For every β > 0 the theorem identifies sphereMean with Phi at every unit vector, proves attainment and τ N_un ≤ C throughout 0 < τ < 1, and gives right convergence to C."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "For all d >= 2 and beta > 0, C_d(beta) < R_sh(d,beta) <= 2 C_d(beta), and for each fixed d >= 2, R_sh(d,beta) / C_d(beta) -> 2 as beta -> infinity.",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.shared_doubling",
+      "lean_statement_sha256": "92f4d11fdee7dacab29729f7cb243ae2701a67edac68033bb055684dfa9eafef",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.shared_doubling_nonvacuous",
+      "justification": "The strict lower bound and inclusive upper bound hold together at each positive β in every dimension d ≥ 2. A separate Tendsto states convergence of R_sh/C to 2 along the full real tail at fixed d. The finite estimate in shared_length_le suffices for this limiting upper bound."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For each fixed d >= 2 there are constants 0 < c_d <= c'_d and beta_d, depending only on d, such that for all beta >= beta_d c_d beta^{1/2} <= R_sep(d,beta) / R_sh(d,beta) <= c'_d beta^{1/2}. In particular the ratio tends to infinity.",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+      "lean_statement_sha256": "503a1141ca72fddd0a8aac82ee7b294ebe5b0ae0ce1a26177ca280d86463892f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separate_gain_nonvacuous",
+      "justification": "For each d ≥ 2 the existential c, K and β₀ precede all β ≥ β₀, with 0 < c ≤ K and β₀ > 0. Both bounds apply to R_sep/R_sh with factor √β. Tendsto atTop atTop proves divergence along the entire tail."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For each fixed d >= 2, R_sep(d,beta) = Theta(beta^{d/2}) as beta -> infinity. The upper bound holds for every tau: there is a constant K_d depending only on d with tau N_sep(tau) <= e (1 + K_d beta^{d/2}) for all beta >= 4 and all 0 < tau < 1.",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.separate_order",
+      "lean_statement_sha256": "09e6b6c262b13e0f905fd18e2b9fa7c1a809b6669b27f48aaa69c4bc710e8603",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separate_order_nonvacuous",
+      "justification": "The first conjunct gives both eventual bounds with exponent (d : ℝ)/2. Independently the second quantifies over every β ≥ 4 and 0 < τ < 1 and gives exp(1) · (1 + chainConst d · β^(d/2)) as the upper bound. The additional shared order in part (3) is in causal_lookup_main as the source specifies."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "For each fixed d >= 2, L_d(w) = Theta(w^{-d/2}) as w -> 0+. More precisely, L_d(w) <= 1 + K_d w^{-d/2} for 0 < w <= 1/4, with the same K_d as in (3). One may take K_d = 3 kappa_d (d / a_d)^{1/2}, a_d = 64^{-(d-1)} 2^{-(d+2)} kappa_{d-1}^2 (d-1)^{-(d-1)/2}, where kappa_m = pi^{m/2} / Gamma(m/2 + 1) is the volume of the unit ball of R^m.",
+      "lean_theorem": "CausalMaskSeparateQueriesBeatSharedOnes.chain_order",
+      "lean_statement_sha256": "1dde7dc26ac9feaf231c733e012e738af410663de3550d2d40d5b855953b85e8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chain_order_nonvacuous",
+      "justification": "For each d ≥ 2 the maximum is attained through w = 1. The explicit estimate includes w = 1/4 and uses the same chainConst d as separate_order. The two-sided bounds apply for every 0 < w ≤ w₀. Substituting n = d−1 gives chainA = 64^(−n) 2^(−(d+2)) κ_n² n^(−n/2) and chainConst = 3κ_d √(d/chainA). The stated volume identity covers all m ≥ 1, including d and d−1."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.Vec",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw-Hill (1976), Chapter 1 on Euclidean spaces. Definitions introduces ℝ^d as the ambient space.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Vec d abbreviates real Euclidean space with coordinates indexed by Fin d. The dimension is any natural number."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vershynin, High-Dimensional Probability: An Introduction with Applications in Data Science, Cambridge University Press (2018), Chapter 3 on the uniform distribution on the sphere. Definitions denotes this measure by σ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "On the radius-one sphere about zero in Vec d, the measure is volume.toSphere scaled by the extended nonnegative reciprocal of its total mass. The construction takes any d and carries no mass hypothesis."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.sphereMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the integral over y in the formula for Φ_d. For the spherical exponential family see Mardia and Jupp, Directional Statistics, Wiley (2000), Chapter 9.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For arbitrary x in Vec d and real β, sphereMean integrates exp(β⟨x,y⟩) in y against uniformSphere d. There is no unit constraint on x."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.Phi",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the spherical average Φ_d, with the outer average specified in the definition of Phi.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Phi integrates x ↦ sphereMean β x against uniformSphere d, coercing the sphere point x to Vec d. The definition makes no choice of a fixed unit vector."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.capacityConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the equation for C_d(β).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "capacityConst d β is exp(β) divided by Phi d β in ℝ. The denominator has no hypothesis here and real division returns zero at a zero denominator."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.causalWeight",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vaswani et al., Attention Is All You Need, Advances in Neural Information Processing Systems 30 (2017), §§3.2.1 and 3.2.3 on dot-product softmax and masking. Definitions gives the own-key specialization with scale β as t_i.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The numerator is exp(β⟨qᵢ,kᵢ⟩). The denominator sums exp(β⟨qᵢ,kⱼ⟩) over j ≤ i, including i. Both lists are arbitrary functions from Fin n to Vec d."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight",
+      "discipline": "stat-ml",
+      "canonical_reference": "Vaswani et al., Attention Is All You Need, Advances in Neural Information Processing Systems 30 (2017), §3.2.1 on dot-product softmax. Definitions gives the diagonal entry with scale β as u_i for shared queries.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With q and k supplied separately, the exponential for the pair (qᵢ,kᵢ) is divided by the sum for qᵢ over all j in Fin n. Every index contributes, including repeated keys."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.separateLengths",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the reliability condition and the feasible lengths for N_sep(τ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A length n qualifies when some unit query and key lists satisfy τ ≤ causalWeight β q k i at every index. Coincidence and repetitions are allowed. Empty lists qualify."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, shared causal heads and the feasible lengths for N_sh(τ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership requires one list k of unit vectors with causalWeight β k k i at least τ for every i in Fin n. For n = 0 the condition on indices is vacuous."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the feasibility condition for N_un(τ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The set contains n when a unit list k of that length satisfies τ ≤ unmaskedWeight β k k i at each position. This condition is vacuous at length zero."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.separateMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the largest length N_sep(τ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The natural supremum of separateLengths d β τ defines separateMax d β τ. An unbounded set of lengths gives zero under this operation."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.sharedMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the shared maximum N_sh(τ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "sharedMax takes sSup in ℕ of sharedLengths d β τ, without assuming boundedness. The value for an unbounded set is zero."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the unmasked maximum N_un(τ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "unmaskedMax d β τ takes the supremum of unmaskedLengths d β τ in the natural numbers, with zero as the value in the unbounded case."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.separateLimit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the limsup defining R_sep(d,β).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With d and β fixed, the real limsup is taken over τ > 0 approaching zero of τ times the real cast of separateMax d β τ. Convergence is not part of this definition."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the limsup defining R_sh(d,β).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "sharedLimit d β applies Filter.limsup to τ ↦ τ · ↑(sharedMax d β τ) along the neighbourhoods of zero within the positive reals. The parameter β has no sign condition."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.IsWChain",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the w-chain margin inequalities.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All xᵢ have norm one. There must exist a list p with every norm at most one such that ⟨pᵢ,xᵢ−xⱼ⟩ ≥ w for every j < i. The same pᵢ works for every predecessor. The margin w is real."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.chainLengths",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the sequences admitted in the definition of L_d(w).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The set consists of natural m admitting a function x from Fin m to Vec d satisfying IsWChain w x. No lower bound on m is imposed."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.chainMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Definitions, the largest w-chain length L_d(w).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "chainMax d w is the natural supremum of chainLengths d w for real w. It returns zero if the set is unbounded."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.ballVolume",
+      "discipline": "stat-ml",
+      "canonical_reference": "Folland, Real Analysis: Modern Techniques and Their Applications, 2nd ed., Wiley (1999), Chapter 2 on polar integration. Theorem (4) gives the unit-ball constant κ_m.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The formula is π^(m/2) / Γ(m/2 + 1), with m cast to ℝ before halving. It defines a number for every natural m, including zero."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.chainA",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Theorem (4), the formula for a_d.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Writing n for the truncated natural difference d−1, the factors are the reciprocals of 64^n and 2^(d+2), the square of ballVolume n and the real power n^(−n/2). The formula allows n = 0."
+    },
+    {
+      "decl": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Theorem (4), the explicit choice of K_d.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression is 3 · ballVolume d · √(↑d / chainA d). It uses total real division and Real.sqrt, with no bound on d or assumption on chainA d."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.IsWChain",
+      "kind": "nat_truncating_sub",
+      "justification": "The operands x i and x j are vectors. Their difference is in Vec d and is paired with p i by the real inner product. The index inequality uses no subtraction."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.Phi",
+      "kind": "junk_value_api",
+      "justification": "continuous_sphereMean gives continuity of the outer integrand on the sphere. For d ≥ 2, integrable_of_continuous applies, as in Phi_mem, so the outer integral has its ordinary value."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.ballVolume",
+      "kind": "division_operator",
+      "justification": "The casts make m/2 a real quotient by 2. Its increment m/2 + 1 is positive, so Real.Gamma_pos_of_pos gives a nonzero denominator, also at m = 0."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.capacityConst",
+      "kind": "division_operator",
+      "justification": "For d ≥ 2 and β > 0, Phi_mem bounds Phi below by exp(−β). Phi_pos therefore rules out division by zero in exp(β)/Phi."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causalWeight",
+      "kind": "division_operator",
+      "justification": "Finset.Iic i contains i. The diagonal exponential is positive and every other summand is positive. causalWeight_eq and rowSum_pos give the reciprocal form. There is no row at length zero."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "kind": "division_operator",
+      "justification": "For β > 0, sphereMean_mem gives a positive lower bound at each unit x. capacityConst_pos and lt_sharedLimit make both ratio denominators positive, in particular eventually at +∞. Exponents use division by the real number 2."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "kind": "junk_value_api",
+      "justification": "The square-root comparison is quantified over β ≥ β₀ with β₀ > 0, so Real.sqrt is evaluated on its positive branch."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "kind": "nat_truncating_sub",
+      "justification": "The typed exponent is ((↑d : ℝ) − 1) / 2. Conversion to ℝ precedes subtraction, so the subtraction cannot truncate."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainA",
+      "kind": "division_operator",
+      "justification": "The inverted powers of the real numbers 64 and 2 are positive. The real exponent divides by 2, and d ≥ 2 makes its base d−1 positive in the claims."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainA",
+      "kind": "nat_truncating_sub",
+      "justification": "Here d−1 is genuinely computed in ℕ. Both theorems using this coefficient require d ≥ 2, so the difference equals the integer difference and is at least one."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst",
+      "kind": "division_operator",
+      "justification": "chainA_pos proves strict positivity for d ≥ 2, which is the dimension hypothesis of both uses of d / chainA d."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst",
+      "kind": "junk_value_api",
+      "justification": "The real cast of d is positive for d ≥ 2. Together with chainA_pos this makes the radicand positive, as in chainConst_pos."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainMax",
+      "kind": "junk_value_api",
+      "justification": "isGreatest_chainLengths supplies the empty chain and bounds lengths using chainLengths_anti and chain_length_le at min(w, 1/4). For d ≥ 2 and w > 0 the natural supremum is attained."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chain_order",
+      "kind": "division_operator",
+      "justification": "The endpoint 1/4 and exponent −(d/2) use real division by nonzero numerals. Both inequalities with negative powers require strict positivity of w."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chain_order",
+      "kind": "junk_value_api",
+      "justification": "The open unit ball has finite measure by measure_ball_lt_top. volume_unitBall identifies its real measure for every m ≥ 1, so ENNReal.toReal cannot collapse an infinite measure to zero."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.limits_are_suprema",
+      "kind": "junk_value_api",
+      "justification": "Both sets require n ≥ 1. Fin n is finite and inhabited, so the range of weights is bounded below and its infimum is a minimum, as witnessed by exists_eq_ciInf_of_finite in isLUB_headLimit."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separateMax",
+      "kind": "junk_value_api",
+      "justification": "exists_length_bound bounds τn for separate heads. headLengths_replicates with False includes length zero. Replicates.isGreatest and headLengths_false yield attainment for positive τ in the stated domain."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+      "kind": "division_operator",
+      "justification": "On the asserted tail, sharedLimit_bounds gives R_sh a positive lower bound. More generally lt_sharedLimit and capacityConst_pos give R_sh > 0 for β > 0. This covers the limit at +∞."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+      "kind": "junk_value_api",
+      "justification": "Both gain inequalities require β ≥ β₀ > 0. The proof chooses the maximum of the two positive growth thresholds, ensuring √β > 0 there."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separate_order",
+      "kind": "division_operator",
+      "justification": "Both powers have exponent (↑d : ℝ) / 2 with a nonzero divisor. Their bases satisfy either β ≥ β₀ > 0 or β ≥ 4, respectively."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.sharedMax",
+      "kind": "junk_value_api",
+      "justification": "headLengths_subset transfers the separate bound to tied queries. headLengths_replicates with True provides zero and bounded products. Replicates.isGreatest and headLengths_true give an attained shared maximum at positive thresholds."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.shared_doubling",
+      "kind": "division_operator",
+      "justification": "one_le_capacityConst gives C ≥ 1 for β ≥ 0 in the stated dimensions. This holds eventually as β tends to +∞, where R_sh/C is compared with 2."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.sphereMean",
+      "kind": "junk_value_api",
+      "justification": "For fixed x and β the integrand is continuous on the compact sphere. In the claimed dimensions uniformSphere is a probability measure, so integrable_of_continuous applies. sphereMean_mem gives the unit-vector bounds."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere",
+      "kind": "division_operator",
+      "justification": "For d ≥ 1 the surface measure has finite nonzero mass. uniformSphere_univ uses Measure.toSphere_ne_zero and measure_ne_top to justify ENNReal.inv_mul_cancel. The claims have d ≥ 2."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax",
+      "kind": "junk_value_api",
+      "justification": "unmasked_length_le gives τn ≤ C and unmasked_replicates includes length zero. At τ > 0, Replicates.isGreatest bounds n by the floor of C/τ and proves membership of the supremum."
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight",
+      "kind": "division_operator",
+      "justification": "For every i in Fin n the full sum includes the positive exponential indexed by i, with no negative terms. For a shared unit list, unmaskedWeight_eq and sum_kern_pos also verify the normalized denominator."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

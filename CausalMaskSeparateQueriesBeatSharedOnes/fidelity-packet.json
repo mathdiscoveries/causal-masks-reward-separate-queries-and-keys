@@ -1,0 +1,428 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.IsWChain",
+      "type": "{d m : ℕ} → ℝ → (Fin m → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) → Prop",
+      "value": "fun {d m : ℕ} (w : ℝ) (x : Fin m → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) =>\n  (∀ (i : Fin m), ‖x i‖ = 1) ∧\n    ∃ (p : Fin m → CausalMaskSeparateQueriesBeatSharedOnes.Vec d),\n      (∀ (i : Fin m), ‖p i‖ ≤ 1) ∧ ∀ (i j : Fin m), j < i → w ≤ inner ℝ (p i) (x i - x j)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.Phi",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) =>\n  ∫ (x : ↑(Metric.sphere 0 1)),\n    CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β ↑x ∂CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere d",
+      "value_typed": "fun (d : ℕ) (β : ℝ) =>\n  ∫ (x : (↑(Metric.sphere 0 1) : Type)),\n    CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β\n      (↑x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d) ∂CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere d"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.Vec",
+      "type": "ℕ → Type",
+      "value": "fun (d : ℕ) => EuclideanSpace ℝ (Fin d)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.ballVolume",
+      "type": "ℕ → ℝ",
+      "value": "fun (m : ℕ) => Real.pi ^ (↑m / 2) / Real.Gamma (↑m / 2 + 1)",
+      "value_typed": "fun (m : ℕ) => Real.pi ^ ((↑m : ℝ) / 2) / Real.Gamma ((↑m : ℝ) / 2 + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.capacityConst",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) => Real.exp β / CausalMaskSeparateQueriesBeatSharedOnes.Phi d β"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.causalWeight",
+      "type": "{d n : ℕ} →\n  ℝ →\n    (Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) →\n      (Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) → Fin n → ℝ",
+      "value": "fun {d n : ℕ} (β : ℝ) (q k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) (i : Fin n) =>\n  Real.exp (β * inner ℝ (q i) (k i)) / ∑ j ≤ i, Real.exp (β * inner ℝ (q i) (k j))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CausalMaskSeparateQueriesBeatSharedOnes.chainA.eq_1",
+          "statement": "∀ (d : ℕ), CausalMaskSeparateQueriesBeatSharedOnes.chainA d = (64 ^ (d - 1))⁻¹ * (2 ^ (d + 2))⁻¹ * CausalMaskSeparateQueriesBeatSharedOnes.ballVolume (d - 1) ^ 2 * (↑(d - 1) : ℝ) ^ (-((↑(d - 1) : ℝ) / 2))"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.chainA",
+      "type": "ℕ → ℝ",
+      "value": "fun (d : ℕ) =>\n  (64 ^ (d - 1))⁻¹ * (2 ^ (d + 2))⁻¹ * CausalMaskSeparateQueriesBeatSharedOnes.ballVolume (d - 1) ^ 2 *\n    ↑(d - 1) ^ (-(↑(d - 1) / 2))",
+      "value_typed": "fun (d : ℕ) =>\n  (64 ^ (d - 1))⁻¹ * (2 ^ (d + 2))⁻¹ * CausalMaskSeparateQueriesBeatSharedOnes.ballVolume (d - 1) ^ 2 *\n    (↑(d - 1) : ℝ) ^ (-((↑(d - 1) : ℝ) / 2))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst.eq_1",
+          "statement": "∀ (d : ℕ), CausalMaskSeparateQueriesBeatSharedOnes.chainConst d = 3 * CausalMaskSeparateQueriesBeatSharedOnes.ballVolume d * √((↑d : ℝ) / CausalMaskSeparateQueriesBeatSharedOnes.chainA d)"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst",
+      "type": "ℕ → ℝ",
+      "value": "fun (d : ℕ) =>\n  3 * CausalMaskSeparateQueriesBeatSharedOnes.ballVolume d * √(↑d / CausalMaskSeparateQueriesBeatSharedOnes.chainA d)",
+      "value_typed": "fun (d : ℕ) =>\n  3 * CausalMaskSeparateQueriesBeatSharedOnes.ballVolume d *\n    √((↑d : ℝ) / CausalMaskSeparateQueriesBeatSharedOnes.chainA d)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.chainLengths",
+      "type": "ℕ → ℝ → Set ℕ",
+      "value": "fun (d : ℕ) (w : ℝ) =>\n  {m : ℕ |\n    ∃ (x : Fin m → CausalMaskSeparateQueriesBeatSharedOnes.Vec d), CausalMaskSeparateQueriesBeatSharedOnes.IsWChain w x}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.chainMax",
+      "type": "ℕ → ℝ → ℕ",
+      "value": "fun (d : ℕ) (w : ℝ) => sSup (CausalMaskSeparateQueriesBeatSharedOnes.chainLengths d w)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.separateLengths",
+      "type": "ℕ → ℝ → ℝ → Set ℕ",
+      "value": "fun (d : ℕ) (β τ : ℝ) =>\n  {n : ℕ |\n    ∃ (q : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) (k :\n      Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d),\n      (∀ (i : Fin n), ‖q i‖ = 1) ∧\n        (∀ (i : Fin n), ‖k i‖ = 1) ∧ ∀ (i : Fin n), τ ≤ CausalMaskSeparateQueriesBeatSharedOnes.causalWeight β q k i}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.separateLimit",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) =>\n  Filter.limsup (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ))\n    (nhdsWithin 0 (Set.Ioi 0))",
+      "value_typed": "fun (d : ℕ) (β : ℝ) =>\n  Filter.limsup (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) : ℝ))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.separateMax",
+      "type": "ℕ → ℝ → ℝ → ℕ",
+      "value": "fun (d : ℕ) (β τ : ℝ) => sSup (CausalMaskSeparateQueriesBeatSharedOnes.separateLengths d β τ)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths",
+      "type": "ℕ → ℝ → ℝ → Set ℕ",
+      "value": "fun (d : ℕ) (β τ : ℝ) =>\n  {n : ℕ |\n    ∃ (k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d),\n      (∀ (i : Fin n), ‖k i‖ = 1) ∧ ∀ (i : Fin n), τ ≤ CausalMaskSeparateQueriesBeatSharedOnes.causalWeight β k k i}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (d : ℕ) (β : ℝ) =>\n  Filter.limsup (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ))\n    (nhdsWithin 0 (Set.Ioi 0))",
+      "value_typed": "fun (d : ℕ) (β : ℝ) =>\n  Filter.limsup (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ) : ℝ))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.sharedMax",
+      "type": "ℕ → ℝ → ℝ → ℕ",
+      "value": "fun (d : ℕ) (β τ : ℝ) => sSup (CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths d β τ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "CausalMaskSeparateQueriesBeatSharedOnes.sphereMean.eq_1",
+          "statement": "∀ {d : ℕ} (β : ℝ) (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d), CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β x = ∫ (y : (↑(Metric.sphere 0 1) : Type)), Real.exp (β * inner ℝ x (↑y : CausalMaskSeparateQueriesBeatSharedOnes.Vec d)) ∂CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere d"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.sphereMean",
+      "type": "{d : ℕ} → ℝ → CausalMaskSeparateQueriesBeatSharedOnes.Vec d → ℝ",
+      "value": "fun {d : ℕ} (β : ℝ) (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d) =>\n  ∫ (y : ↑(Metric.sphere 0 1)), Real.exp (β * inner ℝ x ↑y) ∂CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere d",
+      "value_typed": "fun {d : ℕ} (β : ℝ) (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d) =>\n  ∫ (y : (↑(Metric.sphere 0 1) : Type)),\n    Real.exp\n      (β *\n        inner ℝ x\n          (↑y : CausalMaskSeparateQueriesBeatSharedOnes.Vec d)) ∂CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere d"
+    },
+    {
+      "equations": [
+        {
+          "name": "CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere.eq_1",
+          "statement": "∀ (d : ℕ), CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere d = ((MeasureTheory.volume.toSphere : Set (↑(Metric.sphere 0 1) : Type) → ENNReal) Set.univ)⁻¹ • MeasureTheory.volume.toSphere"
+        }
+      ],
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere",
+      "type": "(d : ℕ) → MeasureTheory.Measure ↑(Metric.sphere 0 1)",
+      "type_typed": "(d : ℕ) → MeasureTheory.Measure (↑(Metric.sphere 0 1) : Type)",
+      "value": "fun (d : ℕ) => (MeasureTheory.volume.toSphere Set.univ)⁻¹ • MeasureTheory.volume.toSphere",
+      "value_typed": "fun (d : ℕ) =>\n  ((MeasureTheory.volume.toSphere : Set (↑(Metric.sphere 0 1) : Type) → ENNReal) Set.univ)⁻¹ •\n    MeasureTheory.volume.toSphere"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths",
+      "type": "ℕ → ℝ → ℝ → Set ℕ",
+      "value": "fun (d : ℕ) (β τ : ℝ) =>\n  {n : ℕ |\n    ∃ (k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d),\n      (∀ (i : Fin n), ‖k i‖ = 1) ∧ ∀ (i : Fin n), τ ≤ CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight β k k i}"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax",
+      "type": "ℕ → ℝ → ℝ → ℕ",
+      "value": "fun (d : ℕ) (β τ : ℝ) => sSup (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths d β τ)"
+    },
+    {
+      "kind": "def",
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight",
+      "type": "{d n : ℕ} →\n  ℝ →\n    (Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) →\n      (Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) → Fin n → ℝ",
+      "value": "fun {d n : ℕ} (β : ℝ) (q k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) (i : Fin n) =>\n  Real.exp (β * inner ℝ (q i) (k i)) / ∑ j : Fin n, Real.exp (β * inner ℝ (q i) (k j))"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.Phi",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.ballVolume",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.capacityConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causalWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainA",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainA",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainConst",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chainMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chain_order",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.chain_order",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.limits_are_suprema",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separateMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.separate_order",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.sharedMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.shared_doubling",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.sphereMean",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main",
+      "statement": "∀ (d : ℕ), 2 ≤ d → (∀ (β : ℝ), 0 < β → (∀ (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d), ‖x‖ = 1 → CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β = Real.exp β / CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β x) ∧ (∀ (τ : ℝ), 0 < τ → τ < 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.separateLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) ∧ IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ) ∧ IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β)) ∧ CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β < CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ 2 * CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) ∧ Filter.Tendsto (fun (β : ℝ) => CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) Filter.atTop (nhds 2) ∧ (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * β ^ (↑d / 2) ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ≤ K * β ^ (↑d / 2)) ∧ (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * β ^ ((↑d - 1) / 2) ≤ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ K * β ^ ((↑d - 1) / 2)) ∧ (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * √β ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ K * √β) ∧ Filter.Tendsto (fun (β : ℝ) => CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β) Filter.atTop Filter.atTop",
+      "statement_sha256": "36c7e9ed25f4bf86d91f7da68a64111c342692caa41a6314e0cc291baeb0a388",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → (∀ (β : ℝ), 0 < β → (∀ (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d), ‖x‖ = 1 → CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β = Real.exp β / CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β x) ∧ (∀ (τ : ℝ), 0 < τ → τ < 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.separateLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) ∧ IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ) ∧ IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β)) ∧ CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β < CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ 2 * CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) ∧ Filter.Tendsto (fun (β : ℝ) => CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) Filter.atTop (nhds 2) ∧ (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * β ^ ((↑d : ℝ) / 2) ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ≤ K * β ^ ((↑d : ℝ) / 2)) ∧ (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * β ^ (((↑d : ℝ) - 1) / 2) ≤ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ K * β ^ (((↑d : ℝ) - 1) / 2)) ∧ (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * √β ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ K * √β) ∧ Filter.Tendsto (fun (β : ℝ) => CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β) Filter.atTop Filter.atTop"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.chain_order",
+      "statement": "∀ (d : ℕ), 2 ≤ d → (∀ (w : ℝ), 0 < w → w ≤ 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.chainLengths d w) (CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w)) ∧ (∀ (w : ℝ), 0 < w → w ≤ 1 / 4 → ↑(CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w) ≤ 1 + CausalMaskSeparateQueriesBeatSharedOnes.chainConst d * w ^ (-(↑d / 2))) ∧ (∃ (c : ℝ) (K : ℝ) (w₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < w₀ ∧ ∀ (w : ℝ), 0 < w → w ≤ w₀ → c * w ^ (-(↑d / 2)) ≤ ↑(CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w) ∧ ↑(CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w) ≤ K * w ^ (-(↑d / 2))) ∧ ∀ (m : ℕ), 1 ≤ m → (MeasureTheory.volume (Metric.ball 0 1)).toReal = CausalMaskSeparateQueriesBeatSharedOnes.ballVolume m",
+      "statement_sha256": "1dde7dc26ac9feaf231c733e012e738af410663de3550d2d40d5b855953b85e8",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → (∀ (w : ℝ), 0 < w → w ≤ 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.chainLengths d w) (CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w)) ∧ (∀ (w : ℝ), 0 < w → w ≤ 1 / 4 → (↑(CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w) : ℝ) ≤ 1 + CausalMaskSeparateQueriesBeatSharedOnes.chainConst d * w ^ (-((↑d : ℝ) / 2))) ∧ (∃ (c : ℝ) (K : ℝ) (w₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < w₀ ∧ ∀ (w : ℝ), 0 < w → w ≤ w₀ → c * w ^ (-((↑d : ℝ) / 2)) ≤ (↑(CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w) : ℝ) ∧ (↑(CausalMaskSeparateQueriesBeatSharedOnes.chainMax d w) : ℝ) ≤ K * w ^ (-((↑d : ℝ) / 2))) ∧ ∀ (m : ℕ), 1 ≤ m → ((MeasureTheory.volume : Set (CausalMaskSeparateQueriesBeatSharedOnes.Vec m) → ENNReal) (Metric.ball 0 1)).toReal = CausalMaskSeparateQueriesBeatSharedOnes.ballVolume m"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.limits_are_suprema",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → (∀ (τ : ℝ), 0 < τ → τ < 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.separateLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) ∧ IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β)) ∧ IsLUB {r : ℝ | ∃ (n : ℕ) (q : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) (k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d), 1 ≤ n ∧ (∀ (i : Fin n), ‖q i‖ = 1) ∧ (∀ (i : Fin n), ‖k i‖ = 1) ∧ r = ↑n * ⨅ (i : Fin n), CausalMaskSeparateQueriesBeatSharedOnes.causalWeight β q k i} (CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β) ∧ IsLUB {r : ℝ | ∃ (n : ℕ) (k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d), 1 ≤ n ∧ (∀ (i : Fin n), ‖k i‖ = 1) ∧ r = ↑n * ⨅ (i : Fin n), CausalMaskSeparateQueriesBeatSharedOnes.causalWeight β k k i} (CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β)",
+      "statement_sha256": "96365520dd1adae7565a5b760fc52b90eca8421758693ec73eaaf001ee570aff",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → (∀ (τ : ℝ), 0 < τ → τ < 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.separateLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) ∧ IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β)) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.sharedMax d β τ) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β)) ∧ IsLUB {r : ℝ | ∃ (n : ℕ) (q : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d) (k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d), 1 ≤ n ∧ (∀ (i : Fin n), ‖q i‖ = 1) ∧ (∀ (i : Fin n), ‖k i‖ = 1) ∧ r = (↑n : ℝ) * ⨅ (i : Fin n), CausalMaskSeparateQueriesBeatSharedOnes.causalWeight β q k i} (CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β) ∧ IsLUB {r : ℝ | ∃ (n : ℕ) (k : Fin n → CausalMaskSeparateQueriesBeatSharedOnes.Vec d), 1 ≤ n ∧ (∀ (i : Fin n), ‖k i‖ = 1) ∧ r = (↑n : ℝ) * ⨅ (i : Fin n), CausalMaskSeparateQueriesBeatSharedOnes.causalWeight β k k i} (CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β)"
+    },
+    {
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.separate_gain",
+      "statement": "∀ (d : ℕ), 2 ≤ d → (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * √β ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ K * √β) ∧ Filter.Tendsto (fun (β : ℝ) => CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β) Filter.atTop Filter.atTop",
+      "statement_sha256": "503a1141ca72fddd0a8aac82ee7b294ebe5b0ae0ce1a26177ca280d86463892f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.separate_order",
+      "statement": "∀ (d : ℕ), 2 ≤ d → (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * β ^ (↑d / 2) ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ≤ K * β ^ (↑d / 2)) ∧ ∀ (β τ : ℝ), 4 ≤ β → 0 < τ → τ < 1 → τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) ≤ Real.exp 1 * (1 + CausalMaskSeparateQueriesBeatSharedOnes.chainConst d * β ^ (↑d / 2))",
+      "statement_sha256": "09e6b6c262b13e0f905fd18e2b9fa7c1a809b6669b27f48aaa69c4bc710e8603",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → (∃ (c : ℝ) (K : ℝ) (β₀ : ℝ), 0 < c ∧ c ≤ K ∧ 0 < β₀ ∧ ∀ (β : ℝ), β₀ ≤ β → c * β ^ ((↑d : ℝ) / 2) ≤ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.separateLimit d β ≤ K * β ^ ((↑d : ℝ) / 2)) ∧ ∀ (β τ : ℝ), 4 ≤ β → 0 < τ → τ < 1 → τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.separateMax d β τ) : ℝ) ≤ Real.exp 1 * (1 + CausalMaskSeparateQueriesBeatSharedOnes.chainConst d * β ^ ((↑d : ℝ) / 2))"
+    },
+    {
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.shared_doubling",
+      "statement": "∀ (d : ℕ), 2 ≤ d → (∀ (β : ℝ), 0 < β → CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β < CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ∧ CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β ≤ 2 * CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) ∧ Filter.Tendsto (fun (β : ℝ) => CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit d β / CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) Filter.atTop (nhds 2)",
+      "statement_sha256": "92f4d11fdee7dacab29729f7cb243ae2701a67edac68033bb055684dfa9eafef"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CausalMaskSeparateQueriesBeatSharedOnes.unmasked_limit",
+      "statement": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → (∀ (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d), ‖x‖ = 1 → CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β x = CausalMaskSeparateQueriesBeatSharedOnes.Phi d β) ∧ (∀ (τ : ℝ), 0 < τ → τ < 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ) ∧ τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ) ≤ CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * ↑(CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β))",
+      "statement_sha256": "c8542eae5182da5cac59de02b8574a88f33c5ef88d422da10c3de3dee89ec47b",
+      "statement_typed": "∀ (d : ℕ), 2 ≤ d → ∀ (β : ℝ), 0 < β → (∀ (x : CausalMaskSeparateQueriesBeatSharedOnes.Vec d), ‖x‖ = 1 → CausalMaskSeparateQueriesBeatSharedOnes.sphereMean β x = CausalMaskSeparateQueriesBeatSharedOnes.Phi d β) ∧ (∀ (τ : ℝ), 0 < τ → τ < 1 → IsGreatest (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths d β τ) (CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ) ∧ τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ) : ℝ) ≤ CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β) ∧ Filter.Tendsto (fun (τ : ℝ) => τ * (↑(CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax d β τ) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (CausalMaskSeparateQueriesBeatSharedOnes.capacityConst d β))"
+    }
+  ]
+}

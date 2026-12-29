@@ -1,0 +1,453 @@
+'CausalMaskSeparateQueriesBeatSharedOnes.Phi_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Phi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Replicates.isGreatest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Replicates.tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.IsWChain_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.IsWChain_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.Phi_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.Phi_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.Vec_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.Vec_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.ballVolume_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.ballVolume_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.capacityConst_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.capacityConst_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.causalWeight_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.causalWeight_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.causalWeight_separate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.causal_lookup_main_nonvacuous' does not depend on any axioms
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainA_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainA_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainConst_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainConst_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainLengths_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainLengths_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainMax_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chainMax_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.chain_order_nonvacuous' does not depend on any axioms
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.inner_orthogonalPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.limits_are_suprema_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.norm_orthogonalPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateLengths_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateLengths_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateLimit_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateLimit_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateMax_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateMax_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separateMax_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separate_gain_nonvacuous' does not depend on any axioms
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.separate_order_nonvacuous' does not depend on any axioms
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedLengths_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedLengths_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedLimit_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedLimit_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedMax_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedMax_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sharedMax_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.shared_doubling_nonvacuous' does not depend on any axioms
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sphereMean_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.sphereMean_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.uniformSphere_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.uniformSphere_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.uniformSphere_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmaskedLengths_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmaskedLengths_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmaskedMax_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmaskedMax_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmaskedWeight_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmaskedWeight_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.Sanity.unmasked_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.abs_coord_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.abs_inner_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.ae_ne_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.area_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.area_mul_volume_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.ballVolume_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.ballVolume_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.ballVolume_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.bumpConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.bump_mul_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.bump_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.capacityConst_grid_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.capacityConst_le_of_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.capacityConst_le_of_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.capacityConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.capacityConst_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.card_mem_headLengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.card_slices_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.cast_dist_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.causalWeight_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.causalWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.causalWeight_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.causalWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.causal_lookup_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.cell_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainA_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainA_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainConst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainConst_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainLengths_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainLengths_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chainMax_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chain_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.chain_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.closedBall_subset_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.coe_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_kern_sph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_meanBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.continuous_sphereMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.convex_coneHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.convex_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.coords_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.cut_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.cut_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.cut_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.density_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.density_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.density_to_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.det_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.det_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.dist_capVec_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.emb_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.emb_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.emb_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.energy_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_capacityConst_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_capacityConst_ge_of_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_capacityConst_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_few_directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_john' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_large_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_ordered_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_separateLimit_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_separateLimit_ge_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_simpleFunc_close' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_small_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_stretch_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exists_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.exp_inner_eq_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.forall_le_one_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.forall_le_one_div_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.freeSet_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.gauss_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.gridBound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.gridRatio_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.gridRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.grid_mem_separateLengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.half_le_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLengths_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLengths_replicates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLengths_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLengths_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLimit_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLimit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.headLimit_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.inner_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.inner_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.inner_self_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integrable_bump_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integrable_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integrable_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integrable_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_bump_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_kern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_meanBump_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_meanBump_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_neg_sph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.integral_swap_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.inv_rpow_neg_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isClosed_freeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isCompact_coneHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isCompact_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isGreatest_chainLengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isGreatest_headLengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isLUB_headLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.isProbabilityMeasure_uniformSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.kern_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.kern_eq_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.kern_eq_dist'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.kern_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.kern_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.kern_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.large_coord_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.le_causalWeight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.le_headLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.le_unmaskedWeight_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.length_le_chainMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.limits_are_suprema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.lintegral_inter_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.lintegral_lowKern_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.lintegral_pow_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.lipschitz_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.lt_sharedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.meanBump_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measurableSet_bothLow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measurableSet_le_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measurable_lintegral_lowKern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measurable_lowKern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measurePreserving_emb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measurePreserving_rot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.measure_band_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.norm_capVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.norm_emb_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.norm_sph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.one_le_capacityConst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.prod_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.replicate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.rowSum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.rowSum_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateLengths_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateLengths_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateLimit_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateLimit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateLimit_le_chainMax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateLimit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separateMax_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separate_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separate_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.separate_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedLengths_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedLimit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sharedMax_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.shared_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.shared_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sphereMean_eq_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sphereMean_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sq_lt_integral_kern_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sqrt_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.stretch_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.stretch_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.subset_coneHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_area_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_geom_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_geom_inj_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_kern_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_kern_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_prod_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_sq_grid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.sum_volume_slices_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.tendsto_headLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.tendsto_mul_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.tendsto_sharedLimit_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.tendsto_unmasked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere_open_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere_rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.uniformSphere_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmaskedLengths_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmaskedMax_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmaskedWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmasked_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmasked_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.unmasked_replicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_cone_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_difference_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_eq_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_image_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_le_toSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_mul_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_shell_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_slice_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.volume_unitBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalMaskSeparateQueriesBeatSharedOnes.zero_mem_coneHull' depends on axioms: [propext, Classical.choice, Quot.sound]

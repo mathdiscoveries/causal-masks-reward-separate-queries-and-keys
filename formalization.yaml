@@ -1,0 +1,481 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Causal masks reward separate queries and keys"
+  description: "In dimension d >= 2, consider causal softmax attention with unit queries and keys. Query i sees only keys j <= i, with bias-free scores beta<q_i,k_j> for beta > 0. For 0 < tau < 1, let N(tau) be the maximum number of lookups with every own-key weight at least tau. As tau tends to 0+, tau N(tau) tends to R_sep for freely chosen queries and R_sh when each query equals its key. Without the mask, shared queries give the limit C = exp(beta) divided by the mean of exp(beta<x,y>) over uniform unit y for any unit x. For every beta > 0, C < R_sh <= 2C. For fixed d as beta tends to infinity, R_sh/C tends to 2 and R_sep, R_sh and R_sep/R_sh have exact orders beta^(d/2), beta^((d-1)/2) and sqrt(beta), respectively. For each fixed dimension d >= 2, the maximum length of a margin-w chain on the unit sphere in R^d has exact order w^(-d/2) as w tends to zero from above. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/causal-masks-reward-separate-queries-and-keys"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.MG", "math.CA"]
+  msc2020: ["68T07", "52A40", "31C15"]
+
+sources:
+  - title: "Causal masks reward separate queries and keys"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25767853"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25767853"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The seven compared statements in Challenge.lean, proved in Main.lean, formalize the companion paper's lookup limits, sharp doubling bound, gain from separate queries and spherical chain bound. README.md maps each result to its theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/causal-masks-reward-separate-queries-and-keys."
+  - title: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://github.com/mathdiscoveries/causal-lookup-capacity-is-c-log-n-o-1"
+    type: paper
+    location: "Theorem unmasked_capacity of its Lean package"
+    relationship: independently-proves
+    author_endorsement: participated
+    note: "Earlier work of ours on the sum of the weights, not on the smallest one. The theorem unmasked_capacity bounds the total of a head without a mask by C, for unit queries and unit keys. This gives R_sh <= 2C in a few lines, and tau N_un(tau) <= C at once. Both are proved here again through the minimum-energy inequality, in shared_doubling and unmasked_limit. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "The log n law for causal attention lookup holds at low temperature exactly when the scores are balanced"
+    authors:
+      - "Tyler B. Hughes"
+    id: "causal-attention-lookup-capacity-log-law-synthesis"
+    type: paper
+    location: "Its part on the least energy on the sphere"
+    relationship: independently-proves
+    author_endorsement: participated
+    note: "Earlier work of ours. It identifies the least energy on the sphere as 1/C, which gives R_sh <= 2C in the same way. That bound is proved here again in shared_doubling. The identifier is its name in the author's archive. It was not yet public when this was written. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Sharp logarithmic law for own-key weight in causally masked attention with unit-norm queries and keys"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://github.com/mathdiscoveries/qk-normalized-attention-lookup-capacity-prove"
+    type: paper
+    location: "Its lower bounds for fixed d and large beta"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Earlier work of ours on the sum of the weights. For fixed d and large beta, it gives the lower bounds of order beta^(d/2) for R_sep and of order sqrt(beta) for R_sep/R_sh, and with them the lower bound of order w^(-d/2) for chains. These are the lower bounds in separate_order, separate_gain and chain_order. The grid of keys, the queries, the cells on the sphere and the Gaussian integrals of its Lean package are adapted here. It also gives R_sh <= 2C. It has neither the matching upper bounds nor the sharpness of the factor 2. The address is the one set for its Lean package, which was not yet public when this was written. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Sharp Support and Memory Bounds for Weighted Softmax Attention"
+    id: "https://doi.org/10.5281/zenodo.25131000"
+    type: paper
+    location: "Version 1.1, Section 3.1 and Proposition 4"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "A head without a mask. Section 3.1 bounds the total correct weight by C for unit keys. If each of n weights is at least tau, the total is at least n tau, so this gives the bound tau N_un(tau) <= C of unmasked_limit, which is proved here through the minimum-energy inequality. It has no causal mask. This is version 1.1. Version 1.0 is doi:10.5281/zenodo.25112268. The record gives the author only as Anonymous."
+  - title: "Maximizing Diversity in Biology and Beyond"
+    authors:
+      - "Tom Leinster"
+      - "Mark W. Meckes"
+    id: "https://arxiv.org/abs/1512.06314"
+    type: paper
+    location: "Theorem 6.1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Symmetric similarity matrices. For a head without a mask on finitely many keys, with every query equal to its key, it bounds the total weight by the reciprocal of the least energy on these keys. For unit keys that is at most C, which gives the bound tau N_un(tau) <= C of unmasked_limit. That bound is proved here through the minimum-energy inequality."
+  - title: "The maximum entropy of a metric space"
+    authors:
+      - "Tom Leinster"
+      - "Emily Roff"
+    id: "https://arxiv.org/abs/1908.11184"
+    type: paper
+    location: "Theorem 7.1"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "On a nonempty compact Hausdorff space with a continuous symmetric nonnegative similarity kernel positive on the diagonal, Theorem 7.1 gives the same maximum diversity over probability measures for every order in [0, ∞]. For the unit sphere with kernel K(x,y) = exp(β(⟨x,y⟩ − 1)), this equates the maxima at orders ∞ and 2. For d ≥ 2 and β > 0, `unmasked_limit` independently proves the corresponding limit τ N_un(τ) → C as τ → 0+ for shared unit queries and keys without a mask, using finite sums of kernel values."
+  - title: "Extremum Problems with Inequalities as Subsidiary Conditions"
+    authors:
+      - "Fritz John"
+    id: "https://doi.org/10.1007/978-3-0348-0439-4_9"
+    type: paper
+    location: "Traces and Emergence of Nonlinear Programming (2014), 197-215, a reprint of an article of 1948"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "John's theorem on ellipsoids and convex bodies. The written proof uses the case of a symmetric body, K between an ellipsoid and sqrt(n) times it. Lean proves this case in the lemma exists_john, for an ellipsoid with centre 0, and chain_order uses it. The proof takes a linear map T with the largest value of |det T| among those that send the unit ball into K. The article was not opened."
+  - title: "The difference body of a convex body"
+    authors:
+      - "C. A. Rogers"
+      - "G. C. Shephard"
+    id: "https://doi.org/10.1007/BF01899997"
+    type: paper
+    location: "Archiv der Mathematik 8 (1957), 220-233"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The written proof starts from |L-L| <= binom(2n,n) |L| for convex bodies L in R^n. The original article was not opened. We read the estimate |L-L| <= 4^n |L| in Lemma 2.1 of Economical Convex Coverings and Applications by Arya, da Fonseca and Mount. This is the bound needed in Step 8(e) for the upper bound in chain_order. Lean proves it in volume_difference_le for compact convex L of positive volume."
+  - title: "Clustering in Causal Attention Masking"
+    authors:
+      - "Nikita Karagodin"
+      - "Yury Polyanskiy"
+      - "Philippe Rigollet"
+    id: "https://arxiv.org/abs/2411.04990"
+    type: paper
+    location: "arXiv:2411.04990"
+    relationship: background
+    author_endorsement: n/a
+    note: "Token dynamics under causal attention with queries equal to keys. The points of an infinite sequence of independent uniform points on the sphere of R^d that are farther than delta from all earlier ones have an expected number of order beta^((d-1)/2) for delta of order beta^(-1/2). It has no count of reliable lookups."
+  - title: "Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks"
+    authors:
+      - "Niles Yang"
+    id: "https://arxiv.org/abs/2611.40895"
+    type: paper
+    location: "arXiv:2611.40895"
+    relationship: background
+    author_endorsement: n/a
+    note: "Average risk for random Gaussian tokens under full and causal masks. No largest number of lookups over all choices of keys."
+  - title: "Separate, Project, and Amplify: Attention's Geometry of Retrieval"
+    authors:
+      - "Theodore Maselko"
+    id: "https://doi.org/10.5281/zenodo.18706368"
+    type: paper
+    location: "Zenodo record"
+    relationship: background
+    author_endorsement: n/a
+    note: "Retrieval capacity by spherical codes in a transformer without a causal mask. The capacity grows with the size of the scores, not at a fixed beta."
+  - title: "Do Transformers Need Three Projections? Systematic Study of QKV Variants"
+    authors:
+      - "Ali Kayyam"
+      - "Anusha Madan Gopal"
+      - "M Anthony Lewis"
+    id: "https://arxiv.org/abs/2606.04032"
+    type: paper
+    location: "arXiv:2606.04032"
+    relationship: background
+    author_endorsement: n/a
+    note: "Experiments that compare shared with separate projections for queries and keys. No capacity theorem."
+  - title: "Symmetry Breaking Is the Price of Finite Capacity"
+    authors:
+      - "Maggie Chlon"
+      - "Leon Chlon"
+    id: "https://arxiv.org/abs/2610.36138"
+    type: paper
+    location: "arXiv:2610.36138"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bilinear heads of limited rank under squared error. No causal mask and no count of lookups."
+  - title: "Linear Attention Has Superlinear Capacity"
+    authors:
+      - "Hao Guo"
+      - "Sudhaunshu Hardikar"
+      - "Simon Dennis"
+      - "Rivaan Patil"
+      - "Kevin Shabahang"
+    id: "https://arxiv.org/abs/2612.03155"
+    type: paper
+    location: "arXiv:2612.03155"
+    relationship: background
+    author_endorsement: n/a
+    note: "Retrieval with exact cues in linear attention. No causal softmax."
+  - title: "Kernelized Linear Attention: Breaking the Capacity Wall with Symmetric Cones"
+    authors:
+      - "Ayoub Ghriss"
+      - "Sourav Chakraborty"
+    id: "https://arxiv.org/abs/2607.17419"
+    type: paper
+    location: "arXiv:2607.17419"
+    relationship: background
+    author_endorsement: n/a
+    note: "Recall in linear attention as a packing problem on the sphere. The capacity theorem is for linear attention. Causal softmax attention appears as the model that is approximated and as a baseline in the experiments."
+  - title: "Provably Optimal Memory Capacity for Modern Hopfield Models: Transformer-Compatible Dense Associative Memories as Spherical Codes"
+    authors:
+      - "Jerry Yao-Chieh Hu"
+      - "Dennis Wu"
+      - "Han Liu"
+    id: "https://arxiv.org/abs/2410.23126"
+    type: paper
+    location: "arXiv:2410.23126"
+    relationship: background
+    author_endorsement: n/a
+    note: "Optimal capacity of kernelized Hopfield models by spherical codes. No causal mask."
+  - title: "The Memory Cost of Reliable Multi-Query Recall"
+    id: "https://doi.org/10.5281/zenodo.25261502"
+    type: paper
+    location: "Zenodo record"
+    relationship: background
+    author_endorsement: n/a
+    note: "Message bits that reliable recall needs over several queries. No causal softmax. The record gives the author only as Anonymous."
+  - title: "Polarization and Greedy Energy on the Sphere"
+    authors:
+      - "Dmitriy Bilyk"
+      - "Michelle Mastrianni"
+      - "Ryan W. Matzke"
+      - "Stefan Steinerberger"
+    id: "https://arxiv.org/abs/2302.13067"
+    type: paper
+    location: "arXiv:2302.13067"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sequences of points on the sphere, each chosen to minimise an energy. Known here from its abstract only."
+  - title: "The one-sided kissing number in four dimensions"
+    authors:
+      - "Oleg R. Musin"
+    id: "https://arxiv.org/abs/math/0511071"
+    type: paper
+    location: "arXiv:math/0511071"
+    relationship: background
+    author_endorsement: n/a
+    note: "Unit spheres that do not overlap, lie in a closed half-space and touch a fixed unit sphere, which itself touches the boundary of the half-space. The largest number of them is studied. Known here from its abstract only, which mentions no order on the spheres."
+  - title: "Attention under Bounded Key-Query Similarity: Space Complexity and Transformer Anisotropy"
+    authors:
+      - "Justin Y. Chen"
+      - "Ying Feng"
+      - "Piotr Indyk"
+      - "Michael Kapralov"
+      - "Ekaterina Kochetkova"
+      - "Boris Prokhorov"
+    id: "https://arxiv.org/abs/2610.35020"
+    type: paper
+    location: "arXiv:2610.35020"
+    relationship: background
+    author_endorsement: n/a
+    note: "Memory in bits for approximating attention. No count of reliable lookups."
+  - title: "Finite-Horizon Observability and Streaming Complexity of Softmax Attention"
+    authors:
+      - "Jun He"
+      - "Deying Yu"
+    id: "https://arxiv.org/abs/2612.10650"
+    type: paper
+    location: "arXiv:2612.10650"
+    relationship: background
+    author_endorsement: n/a
+    note: "How many bits a streaming algorithm must keep to answer softmax attention queries. Known here from its abstract only, which does not mention a comparison of separate and shared queries."
+  - title: "The risk of KV cache compression"
+    authors:
+      - "Lukas Haverbeck"
+      - "Carmen Amo Alonso"
+      - "Andres Felipe Posada-Moreno"
+      - "Sebastian Trimpe"
+      - "Marco Pavone"
+    id: "https://arxiv.org/abs/2607.01520"
+    type: paper
+    location: "arXiv:2607.01520"
+    relationship: background
+    author_endorsement: n/a
+    note: "The least risk of compressing the cache of keys and values. Known here from its abstract only."
+  - title: "Towards Tight Bounds for Streaming Attention"
+    authors:
+      - "Justin Y. Chen"
+      - "Ying Feng"
+      - "Piotr Indyk"
+      - "Michael Kapralov"
+      - "Ekaterina Kochetkova"
+      - "Boris Prokhorov"
+    id: "https://arxiv.org/abs/2606.07205"
+    type: paper
+    location: "arXiv:2606.07205"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bounds on the space needed to approximate attention over a stream. No count of reliable lookups."
+  - title: "A Capacity-Based Rationale for Multi-Head Attention"
+    authors:
+      - "Micah Adler"
+    id: "https://arxiv.org/abs/2509.22840"
+    type: paper
+    location: "arXiv:2509.22840"
+    relationship: background
+    author_endorsement: n/a
+    note: "How many relations between tokens one layer can recover with a given number of parameters. No causal mask and no count of lookups on the sphere."
+  - title: "Non-uniform skew versions of Bollobás' Theorem"
+    authors:
+      - "Gábor Hegedüs"
+    id: "https://arxiv.org/abs/2305.14191"
+    type: paper
+    location: "arXiv:2305.14191"
+    relationship: background
+    author_endorsement: n/a
+    note: "By its title, ordered versions of a theorem of Bollobás on pairs of sets. Known here from its title only, so nothing is said about its content."
+  - title: "Query-Key Normalization for Transformers"
+    authors:
+      - "Alex Henry"
+      - "Prudhvi Raj Dachapally"
+      - "Shubham Pawar"
+      - "Yuxuan Chen"
+    id: "https://arxiv.org/abs/2010.04245"
+    type: paper
+    location: "arXiv:2010.04245"
+    relationship: background
+    author_endorsement: n/a
+    note: "Transformers in which queries and keys are normalized before the softmax. This is the setting of unit queries and unit keys. It has no capacity theorem."
+  - title: "Understanding the Eluder Dimension"
+    authors:
+      - "Gene Li"
+      - "Pritish Kamath"
+      - "Dylan J. Foster"
+      - "Nathan Srebro"
+    id: "https://arxiv.org/abs/2104.06970"
+    type: paper
+    location: "Definitions 1 and 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "The eluder dimension is a largest length of a sequence in which each new point has a condition on the earlier ones. The star number is the same without the order. The condition there is another one than for a w-chain."
+  - title: "Economical Convex Coverings and Applications"
+    authors:
+      - "Sunil Arya"
+      - "Guilherme D. da Fonseca"
+      - "David M. Mount"
+    id: "https://arxiv.org/abs/2303.08349"
+    type: paper
+    location: "Lemma 2.1"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Lemma 2.1 quotes the Rogers–Shephard bound |L-L| <= 4^n |L| for convex bodies L in R^n. In Step 8(e), L is the convex hull of the projected slice and the origin. Lean proves the estimate in volume_difference_le and uses it for the upper bound in chain_order."
+  - title: "Optimal Volume-Sensitive Bounds for Polytope Approximation"
+    authors:
+      - "Sunil Arya"
+      - "David M. Mount"
+    id: "https://arxiv.org/abs/2303.09586"
+    type: paper
+    location: "arXiv:2303.09586"
+    relationship: background
+    author_endorsement: n/a
+    note: "Number of facets of a polytope that approximates a convex body, in terms of the volume of the body. Known here from its abstract only, which mentions no ordered sequences of points."
+  - title: "Optimal Area-Sensitive Bounds for Polytope Approximation"
+    authors:
+      - "Sunil Arya"
+      - "Guilherme D. da Fonseca"
+      - "David M. Mount"
+    id: "https://arxiv.org/abs/2306.15648"
+    type: paper
+    location: "Lemmas 3.4, 3.7 and 4.2"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The authors bound the number of facets needed to approximate a convex body in terms of its surface area. In Lemma 4.2 they combine the lower bound for Mahler volume (Lemma 3.4) with polarity between the projected dual base and the projected cap of the conjugate function, up to translation and scaling (Lemma 3.7). Step 8 adapts this method for the upper bound in chain_order. For 0 < w <= 1/4, Step 8(e) uses John’s theorem to bound the volume product of the difference body and its polar from below. This gives area(R_i) |V_i| >= a_d w^(d-1). Cauchy–Schwarz then bounds the chain length using the total area of the disjoint spherical regions (8.1) and the sum of the slice volumes (8.2)."
+  - title: "Intrinsic Interaction Geometry Controls the Low-Rank Complexity of Softmax Attention"
+    authors:
+      - "Yuhe Sui"
+      - "Jianing Zhang"
+      - "Yingzhi Tang"
+    id: "https://arxiv.org/abs/2608.28150"
+    type: paper
+    location: "Section I.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "For points on the sphere, queries equal to keys and no mask, it finds the order min(n, (1+beta)^((d-1)/2)) of the largest rank needed to approximate the attention matrix up to a fixed error 0 < eps < 1 in the l1 norm of every row, for fixed d. The power of beta is the one of R_sh. It has no count of lookups."
+  - title: "Sharp Antipode-Neighbor Bounds in Every Dimension"
+    authors:
+      - "Samuel Korsky"
+    id: "https://arxiv.org/abs/2610.14037"
+    type: paper
+    location: "arXiv:2610.14037"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares the number of close pairs in a finite set with the number of pairs at nearly the largest distance. Known here from its abstract only."
+  - title: "Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale"
+    authors:
+      - "Meiying Xue"
+      - "Yu Wang"
+      - "Bing Zhou"
+    id: "https://arxiv.org/abs/2612.29209"
+    type: paper
+    location: "arXiv:2612.29209"
+    relationship: background
+    author_endorsement: n/a
+    note: "Experiments with normalized queries and keys. Without a learned gain, 16 generally minimizes text loss on the grid at head dimensions 64 and 128 for contexts of 512 to 8K tokens. Three sweeps at dimension 128 favor another scale within the noise (reference seed 1 and middle shape seeds 0 and 2). The single-document 8K averages are inconclusive. For RNA at head dimension 64, Table 11 gives 16 for single nucleotides, 11.3 for 3-mers and 13.45 for 5-mers. For packed text at 32K tokens it is about 22.6 at both dimensions. It has no count of lookups."
+  - title: "Duality Bounds for Convexified Packing in Hilbert Geometry"
+    authors:
+      - "Sunil Arya"
+      - "David M. Mount"
+    id: "https://arxiv.org/abs/2608.05533"
+    type: paper
+    location: "arXiv:2608.05533"
+    relationship: background
+    author_endorsement: n/a
+    note: "Points in a convex body inside a larger one are measured in the Hilbert metric of the larger body. The upper bound for convexified packing involves packings of the reversed polar pair. Our chain bound concerns Euclidean distance on a sphere."
+  - title: "How Reusable Are Benchmarks with Richer Feedback?"
+    authors:
+      - "Youssef Allouah"
+      - "John Duchi"
+    id: "https://arxiv.org/abs/2609.32109"
+    type: paper
+    location: "arXiv:2609.32109"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Frontier capacity counts successive improvements of profiles in the unit cube. The weights range over a nonempty compact subset of the probability simplex. Reflecting each coordinate around its midpoint gives the sign of our margin condition, with a restriction on the directions. The proof of Lemma 3.3 gives an exact quadratic gap on the whole parameter cube. For d >= 3, Section 9 of our paper adds ordered layers to the profiles of Allouah and Duchi and lifts them to the sphere to obtain the lower bounds in `chain_order`, `separate_order` and `separate_gain`. The Lean proofs do not use this construction."
+  - title: "On convexified packing and entropy duality"
+    authors:
+      - "Shiri Artstein"
+      - "Vitali Milman"
+      - "Stanislaw Szarek"
+      - "Nicole Tomczak-Jaegermann"
+    id: "https://arxiv.org/abs/math/0407238"
+    type: paper
+    location: "Section 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "The sequences of `chain_order` under another name. Section 2 defines the convexified packing number for a set K and a symmetric convex body B as the supremum of finite lengths of sequences in K for which each translate x + int B misses the convex hull of the points before x. For the unit sphere and the ball of radius w this is L_d(w). The duality theorem assumes symmetric convex bodies. Ordinary separation already gives the upper order on the circle by counting arcs. We found no sharp spherical upper order there for general d >= 3."
+  - title: "Adapting to Low-Dimensional Opponent Behavior in Vector-Payoff Games"
+    authors:
+      - "Aleksandr E. Lyakh"
+      - "Yuriy Dorn"
+    id: "https://doi.org/10.5281/zenodo.25628080"
+    type: paper
+    location: "Theorems 5 and 8"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 5 bounds a sum of powers of the distances of points in R^q from the convex hull of the earlier points. With q = d it gives an upper bound of order w^(-(d+1)/2) for L_d(w), weaker than `chain_order`. The construction in the proof of Theorem 8, with q = d - 1 and after a lift to the sphere, gives the lower bounds of `separate_order`, `separate_gain` and `chain_order`. It is not used in the Lean proofs. It was read after they were written."
+  - title: "Retrieval Capacity of Softmax Attention"
+    authors:
+      - "Kunal Tyagi"
+    id: "https://doi.org/10.5281/zenodo.25639005"
+    type: paper
+    location: "Theorems 2.3 and 2.7"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "For d ≥ 1, β > 0 and 0 < τ < 1, Theorem 2.3 gives at least floor(1 + (1/τ − 1) C) reliable lookups without a mask using unit keys of equal mass, each queried by itself. The lemma `exists_small_rows` adapts this construction for the lower bound in `unmasked_limit`. It minimizes the total kernel energy of n + 1 unit keys and averages over uniform replacements of one key at a time to bound every row sum by 1 + n/C. The written proof in `sources/proof.md` uses small cells. Theorem 2.7 is about the largest number of records that a head without a mask can retrieve with weight at least a fixed threshold, for queries and keys in the unit ball and keys with positive base weights that can be chosen freely. In dimensions 1, 2, 8 and 24 it finds the leading term, which has the order of the score scale to the power d/2. It has no causal mask. The title page gives the name as Kunal Tyagi."
+
+verification:
+  status: "verified"
+  compared_theorems: 7
+  exact_claims: 7
+  total_claims: 7
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "Sharp logarithmic law for own-key weight in causally masked attention with unit-norm queries and keys"
+    id: "Sharp logarithmic law for own-key weight in causally masked attention with unit-norm queries and keys (not published)"
+    relationship: adapts
+    note: "A package by the same author about the sum of the correct weights. The modules Cover, Energy and Grid of the present package are adapted from its modules Cover, Gauss, Mean, Family and Grid."
+  - title: "A causal mask raises the lookup capacity of a normalized attention head by a factor log n"
+    id: "https://mathdiscoveries.org/results/causal-lookup-capacity-is-c-log-n-o-1"
+    relationship: independent
+    note: "A package by the same author about the sum of the correct weights. Its bound for the total without a mask gives the upper bounds R_sh <= 2C and tau N_un(tau) <= C, which are proved here in another way."
+
+status:
+  scope: "All 7 compared theorems, which cover the summary and the parts (0), (U), (1), (2), (3) and (4) of the finding. No theorem assumes a cited result. John's theorem for symmetric convex bodies, and the Rogers-Shephard inequality with 4^n in place of the binomial coefficient, are proved in the library."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of every public theorem of the library."
+      prompting_notes: "The same model wrote the statements and the proofs."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Lean counts positions from 0. The average Phi is taken over both unit vectors, and unmasked_limit proves for d >= 2 and beta > 0 that the average over one of them gives the same value. The largest numbers of lookups and the largest chain length are defined as suprema of sets of natural numbers. The compared theorems prove that they are attained, for d >= 2, beta > 0 and 0 < tau < 1, and for d >= 2 and 0 < w <= 1. The empty head and the empty chain are allowed, which does not change a largest length."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CausalMaskSeparateQueriesBeatSharedOnes"
+  theorems:
+    - name: "causal_lookup_main"
+      informal: "For d >= 2. R_sep is the limit of tau N_sep(tau) as tau tends to 0+, where N_sep(tau) is the largest number of lookups of a causally masked softmax head with unit queries and unit keys in dimension d and scores beta<q_i,k_j> in which every correct-key weight is at least tau. R_sh is the same limit when every query equals its key. C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors. For every beta > 0: C is exp(beta) divided by the average of exp(beta<x,y>) over a uniform unit vector y, for every unit vector x; for 0 < tau < 1 the largest numbers of lookups exist, with separate queries, with shared queries, and with shared queries and no mask; tau times these numbers tends to R_sep, R_sh and C as tau tends to 0+; and C < R_sh <= 2C. As beta tends to infinity, R_sh/C tends to 2. For all large beta, R_sep lies between two positive multiples of beta^(d/2), R_sh between two positive multiples of beta^((d-1)/2), and R_sep/R_sh between two positive multiples of sqrt(beta), where the multiples may depend on d but not on beta. R_sep/R_sh tends to infinity as beta tends to infinity."
+    - name: "limits_are_suprema"
+      informal: "For d >= 2 and beta > 0. t_i is the softmax weight on the correct key in a causally masked head with scores beta<q_i,k_j>, where query i sees the keys 1, ..., i, and all queries and keys are unit vectors in dimension d. For 0 < tau < 1 the largest n for which some queries and keys have every t_i >= tau exists, and so does the largest n with every query equal to its key. As tau tends to 0+, tau times these numbers tends to R_sep and R_sh. R_sep is the least upper bound of n min_i t_i over all n >= 1 and all unit queries and unit keys, and R_sh is the least upper bound when every query equals its key."
+    - name: "unmasked_limit"
+      informal: "For d >= 2 and beta > 0. C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors. The average of exp(beta<x,y>) over a uniform unit vector y is the same for every unit vector x. In a softmax head without a mask, with unit keys and every query equal to its key, let N_un(tau) be the largest number of lookups in which every correct-key weight is at least tau. For 0 < tau < 1 it exists and tau N_un(tau) <= C. As tau tends to 0+, tau N_un(tau) tends to C."
+    - name: "shared_doubling"
+      informal: "For d >= 2. R_sep is the limit of tau N_sep(tau) as tau tends to 0+, where N_sep(tau) is the largest number of lookups of a causally masked softmax head with unit queries and unit keys in dimension d and scores beta<q_i,k_j> in which every correct-key weight is at least tau. R_sh is the same limit when every query equals its key. C is exp(beta) divided by the average of exp(beta<x,y>) over uniform unit vectors. Then C < R_sh <= 2C for every beta > 0, and R_sh/C tends to 2 as beta tends to infinity."
+    - name: "separate_gain"
+      informal: "For fixed d >= 2. R_sep is the limit of tau N_sep(tau) as tau tends to 0+, where N_sep(tau) is the largest number of lookups of a causally masked softmax head with unit queries and unit keys in dimension d and scores beta<q_i,k_j> in which every correct-key weight is at least tau. R_sh is the same limit when every query equals its key. There are constants 0 < c <= K and beta_0 > 0, which may depend on d only, with c sqrt(beta) <= R_sep/R_sh <= K sqrt(beta) for all beta >= beta_0. The ratio tends to infinity as beta tends to infinity."
+    - name: "separate_order"
+      informal: "For fixed d >= 2. R_sep is the limit of tau N_sep(tau) as tau tends to 0+, where N_sep(tau) is the largest number of lookups of a causally masked softmax head with unit queries and unit keys in dimension d and scores beta<q_i,k_j> in which every correct-key weight is at least tau. R_sh is the same limit when every query equals its key. There are constants 0 < c <= K and beta_0 > 0, which may depend on d only, with c beta^(d/2) <= R_sep <= K beta^(d/2) for all beta >= beta_0. For all beta >= 4 and 0 < tau < 1, tau N_sep(tau) <= e (1 + K_d beta^(d/2)). Here K_d = 3 kappa_d sqrt(d/a_d), a_d = 64^(-(d-1)) 2^(-(d+2)) kappa_(d-1)^2 (d-1)^(-(d-1)/2), and kappa_m = pi^(m/2)/Gamma(m/2+1) is the volume of the unit ball of R^m."
+    - name: "chain_order"
+      informal: "For fixed d >= 2. A w-chain is a sequence of unit vectors x_1, ..., x_m in R^d for which there are vectors p_i with |p_i| <= 1 and <p_i, x_i - x_j> >= w for all j < i. L_d(w) is the largest length of a w-chain. It exists for 0 < w <= 1, and L_d(w) <= 1 + K_d w^(-d/2) for 0 < w <= 1/4. There are constants 0 < c <= K and w_0 > 0, which may depend on d only, with c w^(-d/2) <= L_d(w) <= K w^(-d/2) for 0 < w <= w_0. Here K_d = 3 kappa_d sqrt(d/a_d), a_d = 64^(-(d-1)) 2^(-(d+2)) kappa_(d-1)^2 (d-1)^(-(d-1)/2), and kappa_m = pi^(m/2)/Gamma(m/2+1) is the volume of the unit ball of R^m. This value of the volume is part of the theorem, for every m >= 1."
