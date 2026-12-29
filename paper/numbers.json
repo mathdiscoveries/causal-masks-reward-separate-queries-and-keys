@@ -1,0 +1,272 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "trapezoidal rule below e^-4000, beta=4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shared arc between C and 2C, beta=4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "separate arc above 2C, beta=4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "trapezoidal rule below e^-4000, beta=10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shared arc between C and 2C, beta=10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "separate arc above 2C, beta=10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "trapezoidal rule below e^-4000, beta=100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shared arc between C and 2C, beta=100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "separate arc above 2C, beta=100",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "trapezoidal rule below e^-4000, beta=1000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shared arc between C and 2C, beta=1000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "separate arc above 2C, beta=1000",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slope about 3.64",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lead about 1.11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "K_2 about 213",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "K_3 about 3547",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d = 2: smaller than e^(2 beta) at beta = 4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d = 3: smaller than e^(2 beta) at beta = 6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d = 3: larger than e^(2 beta) at beta = 5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "log K_3 agrees",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d = 64, beta = 16: larger than e^(2 beta)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d = 128, beta = 16: larger than e^(2 beta)",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "Ca": {
+      "auxiliary": false,
+      "key": "Ca",
+      "note": "",
+      "ratio": null,
+      "raw": "4.83",
+      "tex": "4.83",
+      "word": null
+    },
+    "Cb": {
+      "auxiliary": false,
+      "key": "Cb",
+      "note": "",
+      "ratio": null,
+      "raw": "7.82",
+      "tex": "7.82",
+      "word": null
+    },
+    "Cc": {
+      "auxiliary": false,
+      "key": "Cc",
+      "note": "",
+      "ratio": null,
+      "raw": "25.03",
+      "tex": "25.03",
+      "word": null
+    },
+    "Cd": {
+      "auxiliary": false,
+      "key": "Cd",
+      "note": "",
+      "ratio": null,
+      "raw": "79.26",
+      "tex": "79.26",
+      "word": null
+    },
+    "gaina": {
+      "auxiliary": false,
+      "key": "gaina",
+      "note": "",
+      "ratio": null,
+      "raw": "1.2",
+      "tex": "1.2",
+      "word": null
+    },
+    "gainb": {
+      "auxiliary": false,
+      "key": "gainb",
+      "note": "",
+      "ratio": null,
+      "raw": "2.1",
+      "tex": "2.1",
+      "word": null
+    },
+    "gainc": {
+      "auxiliary": false,
+      "key": "gainc",
+      "note": "",
+      "ratio": null,
+      "raw": "7.1",
+      "tex": "7.1",
+      "word": null
+    },
+    "gaind": {
+      "auxiliary": false,
+      "key": "gaind",
+      "note": "",
+      "ratio": null,
+      "raw": "22.9",
+      "tex": "22.9",
+      "word": null
+    },
+    "margin": {
+      "auxiliary": false,
+      "key": "margin",
+      "note": "",
+      "ratio": null,
+      "raw": "10^{-9}",
+      "tex": "10^{-9}",
+      "word": null
+    },
+    "separatea": {
+      "auxiliary": false,
+      "key": "separatea",
+      "note": "",
+      "ratio": null,
+      "raw": "11.8",
+      "tex": "11.8",
+      "word": null
+    },
+    "separateb": {
+      "auxiliary": false,
+      "key": "separateb",
+      "note": "",
+      "ratio": null,
+      "raw": "33.4",
+      "tex": "33.4",
+      "word": null
+    },
+    "separatec": {
+      "auxiliary": false,
+      "key": "separatec",
+      "note": "",
+      "ratio": null,
+      "raw": "359.0",
+      "tex": "359.0",
+      "word": null
+    },
+    "separated": {
+      "auxiliary": false,
+      "key": "separated",
+      "note": "",
+      "ratio": null,
+      "raw": "3632.1",
+      "tex": "3632.1",
+      "word": null
+    },
+    "shareda": {
+      "auxiliary": false,
+      "key": "shareda",
+      "note": "",
+      "ratio": null,
+      "raw": "7.6",
+      "tex": "7.6",
+      "word": null
+    },
+    "sharedb": {
+      "auxiliary": false,
+      "key": "sharedb",
+      "note": "",
+      "ratio": null,
+      "raw": "13.4",
+      "tex": "13.4",
+      "word": null
+    },
+    "sharedc": {
+      "auxiliary": false,
+      "key": "sharedc",
+      "note": "",
+      "ratio": null,
+      "raw": "47.5",
+      "tex": "47.5",
+      "word": null
+    },
+    "sharedd": {
+      "auxiliary": false,
+      "key": "sharedd",
+      "note": "",
+      "ratio": null,
+      "raw": "155.7",
+      "tex": "155.7",
+      "word": null
+    }
+  }
+}
